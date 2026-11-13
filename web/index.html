@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Quanser Aero 2 – RL viewer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#10141c;--panel:#161c27e6;--line:#2a3445;--tx:#d8e0ee;--mut:#8593ab;--ac:#4aa3ff;--red:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#cdd7e6,#f3f6fb);color:var(--tx);font:13px/1.35 system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;backdrop-filter:blur(6px)}
+#hud{left:12px;top:12px;min-width:270px}
+#hud h1{font-size:13px;margin:0 0 6px;letter-spacing:.04em;color:var(--mut);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}.row b{font-weight:600}
+.big{font-size:20px;font-weight:650}.th{color:#5aa9ff}.ps{color:#ff7a7a}
+#status{margin-top:6px;font-weight:700;color:var(--red);min-height:1.2em}
+#conn{position:absolute;right:10px;top:8px;width:9px;height:9px;border-radius:50%;background:#888}
+#ctl{left:12px;bottom:12px;width:300px}
+#ctl button,#ctl select{background:#222c3d;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;font:inherit}
+#ctl button:hover{border-color:var(--ac)}.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#ctl label{display:flex;align-items:center;gap:8px;margin:5px 0;color:var(--mut)}#ctl input[type=range]{flex:1}
+#charts{right:12px;top:12px;width:380px}#charts canvas{width:100%;height:120px;display:block;margin-bottom:8px;background:#0f141d;border-radius:6px}
+#charts canvas:last-child{margin-bottom:0}.cap{font-size:11px;color:var(--mut);margin:2px 0}
+.leg i{display:inline-block;width:10px;height:3px;margin:0 4px 2px 8px;vertical-align:middle}
+#help{right:12px;bottom:12px;color:var(--mut);font-size:11.5px;max-width:300px}
+@media(max-width:900px){#charts,#help{display:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="panel" id="hud"><span id="conn"></span><h1>QUANSER AERO 2 · 2-DOF</h1>
+ <div class="row"><span>pitch θ</span><span class="big th"><span id="th">0</span>°</span></div>
+ <div class="row"><span>yaw ψ</span><span class="big ps"><span id="ps">0</span>°</span></div>
+ <div class="row"><span>Vp / Vy</span><b><span id="vp">0</span> V / <span id="vy">0</span> V</b></div>
+ <div class="row"><span>t</span><b id="t">0</b></div>
+ <div class="row"><span>retorno episodio</span><b id="ret">0</b></div>
+ <div class="row"><span>retorno anterior</span><b id="last">–</b></div>
+ <div class="row"><span>modo</span><b id="mode">–</b></div>
+ <div class="row"><span>entrenamiento</span><b id="meta">–</b></div>
+ <div id="status"></div></div>
+<div class="panel" id="ctl">
+ <div class="btns"><button id="b_pause">⏯ Pausa</button><button id="b_reset">↺ Reset</button>
+ <button data-k="0.12,0">Golpe θ ＋</button><button data-k="-0.12,0">θ －</button><button data-k="0,0.2">Golpe ψ ＋</button><button data-k="0,-0.2">ψ －</button></div>
+ <label>Modo <select id="s_mode"><option>policy</option><option>live</option><option>zero</option><option>random</option><option>manual</option></select></label>
+ <label>Velocidad <input id="r_speed" type="range" min="-2" max="1.6" step="0.05" value="0"><b id="v_speed">1×</b></label>
+ <label>ε (explorar) <input id="r_eps" type="range" min="0" max="1" step="0.05" value="0"><b id="v_eps">0</b></label>
+</div>
+<div class="panel" id="charts">
+ <div class="cap">Ángulos [°] <span class="leg"><i style="background:#5aa9ff"></i>θ<i style="background:#ff7a7a"></i>ψ</span></div><canvas id="ch1" width="720" height="240"></canvas>
+ <div class="cap">Voltajes [V] <span class="leg"><i style="background:#5aa9ff"></i>Vp<i style="background:#ff7a7a"></i>Vy</span></div><canvas id="ch2" width="720" height="240"></canvas>
+ <div class="cap">Entrenamiento: retorno prom. 20 ep. <span class="leg"><i style="background:#7ee08a"></i>prom20<i style="background:#555"></i>retorno</span></div><canvas id="ch3" width="720" height="240"></canvas>
+</div>
+<div class="panel" id="help">Arrastra: orbitar · rueda: zoom · clic derecho: desplazar<br>Espacio: pausa · R: reset · K/L: golpes · Modo manual: flechas (dVp, dVy), 0 = cero</div>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="app.js"></script>
+</body></html>
