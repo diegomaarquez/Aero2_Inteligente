@@ -29,7 +29,7 @@
       '<span class="aero-rail__brand-copy">Aero 2<small>Control inteligente</small></span>' +
     '</a>' +
     '<p class="aero-rail__label">Cuaderno del proyecto</p>' +
-    '<nav class="aero-rail__menu" aria-label="Contenido del proyecto"></nav>' +
+    '<nav id="aero-project-menu" class="aero-rail__menu" aria-label="Contenido del proyecto"></nav>' +
     '<div class="aero-rail__bottom">' +
       '<p>Proyecto final · Control Inteligente<br>Equipos 1 y 2 · Configuración 1 GDL</p>' +
       '<a class="aero-rail__source" href="https://github.com/diegomaarquez/Aero2_Inteligente" target="_blank" rel="noopener noreferrer">Código fuente <span aria-hidden="true">↗</span></a>' +
@@ -61,32 +61,57 @@
   });
 
   const toggle = rail.querySelector('.aero-menu-toggle');
+  const mobileLayout = window.matchMedia('(max-width: 760px)');
+  toggle.setAttribute('aria-controls', 'aero-project-menu');
+
   function closeMenu() {
     rail.classList.remove('menu-open');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Abrir navegación');
+    menu.inert = mobileLayout.matches;
+  }
+
+  function syncMenuLayout() {
+    if (mobileLayout.matches) {
+      menu.inert = !rail.classList.contains('menu-open');
+    } else {
+      closeMenu();
+    }
   }
 
   toggle.addEventListener('click', function () {
     const open = rail.classList.toggle('menu-open');
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar navegación' : 'Abrir navegación');
+    menu.inert = mobileLayout.matches && !open;
   });
 
   menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', closeMenu);
   });
 
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeMenu();
+  document.addEventListener('click', function (event) {
+    if (mobileLayout.matches && !rail.contains(event.target)) closeMenu();
   });
 
-  window.addEventListener('scroll', function () {
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && rail.classList.contains('menu-open')) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+
+  function updateProgress() {
     const page = document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;
     const amount = scrollable > 0 ? page.scrollTop / scrollable : 0;
-    progress.style.width = (amount * 100) + '%';
-  }, { passive: true });
+    progress.style.transform = 'scaleX(' + amount + ')';
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', syncMenuLayout);
+  syncMenuLayout();
+  updateProgress();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealTargets = document.querySelectorAll(
