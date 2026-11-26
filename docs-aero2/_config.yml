@@ -1,0 +1,18 @@
+title: "Aero 2 - Control con DQN"
+description: "Documentación del proyecto de control inteligente del Quanser Aero 2"
+theme: just-the-docs
+url: "https://diegomaarquez.github.io"
+baseurl: "/Aero2_Inteligente"
+lang: es
+
+search_enabled: true
+heading_anchors: true
+color_scheme: light
+
+aux_links:
+  "Repositorio en GitHub":
+    - "https://github.com/diegomaarquez/Aero2_Inteligente"
+
+back_to_top: true
+back_to_top_text: "Volver arriba"
+
