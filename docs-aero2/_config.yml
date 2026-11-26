@@ -1,9 +1,29 @@
-title: "Aero 2 - Control con DQN"
-description: "Documentación del proyecto de control inteligente del Quanser Aero 2"
-theme: just-the-docs
+title: "Portafolio Aero 2"
+description: "Proyecto final de control inteligente en Quanser Aero 2"
+
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-include-cache
+
 url: "https://diegomaarquez.github.io"
 baseurl: "/Aero2_Inteligente"
 lang: es
+
+permalink: pretty
+
+exclude:
+  - "README.md"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "_site"
+  - ".jekyll-cache"
+
+just_the_docs:
+  custom_css:
+    - "assets/css/custom.css"
+  footer_content: ""
 
 search_enabled: true
 heading_anchors: true

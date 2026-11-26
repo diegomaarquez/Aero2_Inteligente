@@ -24,11 +24,16 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Build Just the Docs
-        uses: actions/jekyll-build-pages@v1
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          source: ./docs-aero2
-          destination: ./_site
+          ruby-version: "3.2"
+          bundler-cache: true
+          working-directory: docs-aero2
+
+      - name: Build Just the Docs with Jekyll
+        working-directory: docs-aero2
+        run: bundle exec jekyll build --destination ../_site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
