@@ -1,5 +1,5 @@
-title: "Portafolio Aero 2"
-description: "Proyecto final de control inteligente en Quanser Aero 2"
+title: "Proyecto Aero 2 | Control Inteligente"
+description: "Bitácora del diseño, entrenamiento y evaluación de un agente DQN para control de cabeceo en Quanser Aero 2."
 
 remote_theme: just-the-docs/just-the-docs
 plugins:
