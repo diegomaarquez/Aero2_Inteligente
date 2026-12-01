@@ -15,17 +15,25 @@ Se implementa Double DQN con red en línea y red objetivo:
 - lote: 128;
 - descuento `gamma`: 0.99;
 - optimizador Adam;
-- aprendizaje inicial: `1e-3`;
-- aprendizaje refinado: `2e-4`;
+- tasa de aprendizaje inicial: `1e-3`;
+- tasa de aprendizaje refinado: `2e-4`;
 - actualización objetivo: cada 100 pasos;
 - recorte de gradiente: 1;
 - exploración ε-greedy:
-  - entrenamiento inicial: 1.0 a 0.03;
-  - continuación: 0.20 a 0.03.
+  - entrenamiento desde cero: 1.0 a 0.03;
+  - continuación: 0.20 a 0.03;
+  - decaimiento: `2e-5` por paso.
 
-La arquitectura inicial es `6-64-64-9`. La política refinada usa
-`6-128-128-9`, producida mediante Net2Wider para conservar aproximadamente
-la función previa.
+Las políticas del repositorio usan entrada de 6 valores y salida de 9 acciones.
+La arquitectura inicial es `6-64-64-9`; la refinada es `6-128-128-9`, ampliada
+mediante Net2Wider. Las dos usan observaciones con voltajes (`obs_voltage`).
+
+La configuración registrada en los JSON es `model=linear`,
+`action_repeat=10`, `integrator_gain=10` y tasa de aprendizaje `1e-3` o
+`2e-4`, según la política. El entrenamiento define episodios de 5 s
+(`2500` pasos de 2 ms), condiciones iniciales aleatorias de hasta ±15° en
+pitch y ±30° en yaw, y evaluación greedy cada 20 episodios sobre 8 episodios
+con semillas 101–108.
 
 ## Ejecución
 

@@ -7,14 +7,16 @@ permalink: /pages/01-diseno/
 
 # Diseño del sistema
 
-El sistema objetivo es el Quanser Aero 2 en configuración de un grado de libertad:
-el eje de guiñada permanece bloqueado y el controlador actúa sobre el cabeceo
-`theta`.
+El proyecto modela el Quanser Aero 2 con **dos grados de libertad**: cabeceo
+`theta` y guiñada `psi`. El entorno y el agente representan ambos ejes, con
+acciones de voltaje para los dos rotores.
 
 ## Objetivo de control
 
-Hacer que `theta` siga una referencia variable con el menor error posible,
-manteniendo:
+La política entrenada actualmente regula ambos ángulos alrededor del equilibrio.
+El estado implementado no incluye una referencia variable; por eso, el
+seguimiento de consignas de cabeceo es un objetivo pendiente de incorporar al
+MDP. En ambos ejes se deben mantener:
 
 - voltajes dentro de ±24 V;
 - aceleraciones y velocidades dentro de límites seguros;
@@ -24,16 +26,16 @@ manteniendo:
 ## Arquitectura
 
 ```text
-Referencia / perturbación
+Estado actual / perturbación
           |
           v
     Entorno Aero2Env
           |
-observación -> MLP DQN -> acción discreta
+observación [theta, psi, dtheta, dpsi, Vp, Vy] -> MLP Double DQN -> acción discreta
           |
 integrador de voltaje -> modelo lineal/no lineal
           |
-      theta, theta_dot
+      theta, psi, theta_dot, psi_dot
 ```
 
 ## Componentes incluidos
@@ -45,6 +47,6 @@ integrador de voltaje -> modelo lineal/no lineal
 - `web/`: visualizador 3D, controles y gráficas.
 - `matlab/`: scripts de integración y exportación con MATLAB.
 
-La simulación lineal usa los parámetros nominales de la práctica. La opción
-no lineal sustituye el término lineal de rigidez por `Ksp sin(theta)`.
+La simulación usa los valores típicos de respaldo de `aero2_params.py`. La
+opción no lineal sustituye el término lineal de rigidez por `Ksp sin(theta)`.
 

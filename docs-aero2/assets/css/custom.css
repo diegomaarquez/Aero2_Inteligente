@@ -418,6 +418,16 @@ button:focus-visible {
   line-height: 1.8;
 }
 
+.aero-hero__team {
+  max-width: 540px;
+  margin: -12px 0 26px;
+  color: var(--muted) !important;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+.aero-hero__team strong { color: var(--ink) !important; }
+
 .aero-hero__actions {
   display: flex;
   flex-wrap: wrap;

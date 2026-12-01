@@ -11,9 +11,10 @@ nav_order: 1
 
 <section class="aero-hero" aria-labelledby="aero-title">
   <div class="aero-hero__copy">
-    <p class="aero-eyebrow">Control inteligente · Equipos 1 y 2</p>
+    <p class="aero-eyebrow">Control inteligente · Equipo 1</p>
     <h1 id="aero-title">Control<br><span>en vuelo.</span></h1>
-    <p class="aero-hero__lead">Diseño, entrenamiento y evaluación de un agente Deep Q-Network para el seguimiento de cabeceo en la plataforma Quanser Aero 2.</p>
+    <p class="aero-hero__lead">Diseño, entrenamiento y evaluación de un agente Double DQN para regular los dos ejes de la plataforma Quanser Aero 2.</p>
+    <p class="aero-hero__team"><strong>Integrantes:</strong> Joshua Abdiel Barragan Guardado · Diego Bravo Erez · Diego Marquez Alemán · Javier Lachica y Sanchez</p>
     <div class="aero-hero__actions">
       <a class="aero-button" href="{{ '/pages/01-diseno/' | relative_url }}">Explorar el proyecto <span aria-hidden="true">→</span></a>
       <a class="aero-text-link" href="{{ '/pages/05-resultados/' | relative_url }}">Ver resultados disponibles</a>
@@ -31,15 +32,15 @@ nav_order: 1
 <div class="aero-project-line" aria-label="Datos del proyecto">
   <div>
     <small>Planta asignada</small>
-    <strong>Aero 2 · Un grado de libertad</strong>
+    <strong>Aero 2 · 2 grados de libertad: cabeceo y guiñada</strong>
   </div>
   <div>
     <small>Variable de control</small>
-    <strong>Ángulo de cabeceo θ</strong>
+    <strong>Ángulos θ (pitch) y ψ (yaw)</strong>
   </div>
   <div>
     <small>Objetivo</small>
-    <strong>Seguimiento de referencia en simulación y planta real</strong>
+    <strong>Regulación de los dos ejes; seguimiento de referencia pendiente en el agente</strong>
   </div>
 </div>
 
@@ -48,17 +49,17 @@ nav_order: 1
     <p class="aero-eyebrow">El reto</p>
     <h2 id="project-heading">Aprender una política que responda al movimiento real.</h2>
   </div>
-  <p class="aero-section-intro">El trabajo se centra exclusivamente en la planta Aero 2 asignada a los equipos 1 y 2. El agente debe seguir referencias de cabeceo, tolerar perturbaciones y demostrar qué tan bien se transfieren sus resultados de simulación al hardware.</p>
+  <p class="aero-section-intro">El trabajo se centra exclusivamente en la planta Aero 2 del Equipo 1. El modelo y el agente contemplan cabeceo y guiñada; el agente entrenado regula ambos ejes alrededor del equilibrio. La observación actual no incluye una referencia variable, por lo que el seguimiento de consignas aún requiere ampliar el MDP.</p>
   <div class="aero-focus-grid">
     <article class="aero-focus">
       <span class="aero-focus__number">01 / Modelo</span>
       <h3>Representar la planta</h3>
-      <p>Construir y validar el modelo de cabeceo, documentando parámetros, respuesta y no linealidades de los rotores.</p>
+      <p>Representar los dos ejes, sus parámetros, el acoplamiento y las no linealidades de los rotores.</p>
     </article>
     <article class="aero-focus">
       <span class="aero-focus__number">02 / Agente</span>
       <h3>Formular y entrenar</h3>
-      <p>Definir estados, acciones y recompensa; entrenar DQN y justificar las decisiones de diseño e hiperparámetros.</p>
+      <p>Definir estados, acciones y recompensa; entrenar Double DQN y documentar sus hiperparámetros.</p>
     </article>
     <article class="aero-focus">
       <span class="aero-focus__number">03 / Evaluación</span>
@@ -106,5 +107,5 @@ nav_order: 1
 
 <footer class="aero-footer">
   <span><strong>Control Inteligente</strong> · Proyecto final Aero 2</span>
-  <span>Equipos 1 y 2 · Repositorio de documentación</span>
+  <span>Equipo 1 · Repositorio de documentación</span>
 </footer>

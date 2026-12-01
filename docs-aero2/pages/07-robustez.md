@@ -15,9 +15,13 @@ hasta ±2 % y describir el efecto sobre el desempeño.
 Variar de forma conjunta e individual:
 
 - `Jp`;
+- `Jy`;
 - `Dp`;
+- `Dy`;
 - `Ksp`;
-- `Kp`;
+- `Kpp`;
+- `Kyy`;
+- `Kpy` y `Kyp` cuando el acoplamiento esté activado;
 - posiblemente `Vmax`;
 - cualquier parámetro identificado experimentalmente.
 
