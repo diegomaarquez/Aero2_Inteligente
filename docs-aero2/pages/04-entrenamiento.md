@@ -1,11 +1,11 @@
 ---
-title: Entrenamiento del agente
+title: Entrenamiento y resultados
 layout: default
-nav_order: 5
-permalink: /pages/04-entrenamiento/
+nav_order: 4
+permalink: /pages/03-entrenamiento/
 ---
 
-# Entrenamiento del agente
+# Entrenamiento y resultados
 
 ## Algoritmo
 
@@ -127,4 +127,61 @@ una arquitectura o checkpoint concreto.
     </div>
   </div>
 </details>
+
+## Respuesta de la planta
+
+La siguiente captura muestra las señales de cabeceo, guiñada y sus entradas de
+control en una ventana aproximada de 0 a 26,7 s:
+
+<figure class="aero-results-figure">
+  <img src="{{ '/assets/graficas.png' | relative_url }}" alt="Gráficas de yaw, entrada de yaw, cabeceo y entrada de cabeceo de la planta Aero 2">
+  <figcaption>Arriba: yaw y su entrada de control. Abajo: cabeceo y su entrada de control.</figcaption>
+</figure>
+
+Yaw presenta una caída alrededor de los 11 s y después retorna gradualmente
+hacia cero. Cabeceo muestra oscilaciones pronunciadas, mientras las entradas
+de control cambian durante esos transitorios. La captura no incluye referencias
+ni unidades para las señales `Gain`; por ello no permite calcular error de
+seguimiento o sobreimpulso.
+
+## Políticas registradas
+
+| Archivo | Episodio guardado | Red | Tasa de aprendizaje | Evaluación greedy |
+|:--|--:|:--:|--:|:--|
+| `agent_policy.json` | 480 | 6-64-64-9 | `1e-3` | Mejor: -116.461 |
+| `best_policy.json` | 160 | 6-64-64-9 | `1e-3` | -116.461 |
+| `refined_policy.json` | 3062 | 6-128-128-9 | `2e-4` | Última: -209.061; mejor: -121.054 |
+| `best_refined_policy.json` | 2070 | 6-128-128-9 | `2e-4` | -121.054 |
+
+La evaluación es greedy, sin exploración, sobre ocho episodios deterministas
+con semillas 101–108. En este retorno penalizado, un valor más cercano a cero es
+mejor; la evaluación refinada registrada no supera la mejor evaluación base.
+Los JSON no guardan los parámetros físicos de la evaluación, así que las
+cifras no deben interpretarse como validación con parámetros identificados.
+
+## Demostración
+
+El video muestra una demostración de estabilización y recuperación de la
+planta Aero 2. Documenta el comportamiento de la planta, no una ejecución
+verificable de la política DQN.
+
+<figure class="aero-results-figure">
+  <video controls playsinline preload="metadata" aria-label="Demostración de estabilización y recuperación de la planta Aero 2">
+    <source src="{{ '/assets/demostracion.mp4' | relative_url }}" type="video/mp4">
+    Tu navegador no admite video HTML5. <a href="{{ '/assets/demostracion.mp4' | relative_url }}">Descargar la demostración</a>.
+  </video>
+  <figcaption>Demostración de la planta Aero 2 con Simulink y señales de MATLAB visibles.</figcaption>
+</figure>
+
+### Integridad de los registros
+
+`training_log.csv` contiene 6.926 filas de cuatro ejecuciones (5.000, 480,
+1.274 y 172 episodios). El contador vuelve a 1 al comenzar cada ejecución.
+Las primeras 5.000 filas no incluyen evaluación; las 1.926 restantes sí,
+aunque esa quinta columna falta en el encabezado. La tabla desplegable deja
+vacío ese dato cuando no existe.
+
+`training_log_refined.csv` registra episodios 1071–3062. Como los CSV no
+identifican de forma común la política y sus parámetros, no se combinan con
+`training_log.csv` para comparar checkpoints.
 

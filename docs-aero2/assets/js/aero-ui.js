@@ -3,17 +3,11 @@
   const root = (base.replace(/\/+$/, '') || '') + '/';
   const navLinks = [
     ['Inicio', '', ''],
-    ['Diseño del sistema', '01', 'pages/01-diseno/'],
-    ['Modelo y entorno', '02', 'pages/02-modelo/'],
-    ['Formulación MDP', '03', 'pages/03-mdp/'],
-    ['Entrenamiento DQN', '04', 'pages/04-entrenamiento/'],
-    ['Resultados', '05', 'pages/05-resultados/'],
-    ['Pruebas experimentales', '06', 'pages/06-experimental/'],
-    ['Robustez', '07', 'pages/07-robustez/'],
-    ['Plan de trabajo', '08', 'pages/08-plan/'],
-    ['Ejecución', '09', 'pages/09-ejecucion/'],
-    ['Conclusiones', '10', 'pages/10-conclusiones/'],
-    ['Entrega y rúbrica', '11', 'pages/11-entrega-rubrica/']
+    ['Diseño y modelo', '01', 'pages/01-diseno/'],
+    ['Formulación MDP', '02', 'pages/02-mdp/'],
+    ['Entrenamiento y resultados', '03', 'pages/03-entrenamiento/'],
+    ['Ejecución', '04', 'pages/04-ejecucion/'],
+    ['Alcance y conclusiones', '05', 'pages/05-alcance/']
   ];
 
   const progress = document.createElement('div');

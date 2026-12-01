@@ -1,8 +1,8 @@
 ---
 title: Formulación del MDP
 layout: default
-nav_order: 4
-permalink: /pages/03-mdp/
+nav_order: 3
+permalink: /pages/02-mdp/
 ---
 
 # Formulación del MDP

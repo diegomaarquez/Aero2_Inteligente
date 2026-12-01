@@ -17,7 +17,7 @@ nav_order: 1
     <p class="aero-hero__team"><strong>Integrantes:</strong> Joshua Abdiel Barragan Guardado · Diego Bravo Pérez · Diego Marquez Alemán · Javier Lachica y Sanchez</p>
     <div class="aero-hero__actions">
       <a class="aero-button" href="{{ '/pages/01-diseno/' | relative_url }}">Explorar el proyecto <span aria-hidden="true">→</span></a>
-      <a class="aero-text-link" href="{{ '/pages/05-resultados/' | relative_url }}">Ver resultados disponibles</a>
+      <a class="aero-text-link" href="{{ '/pages/03-entrenamiento/' | relative_url }}">Ver entrenamiento y resultados</a>
     </div>
   </div>
   <figure class="aero-hero__visual">
@@ -54,17 +54,17 @@ nav_order: 1
     <article class="aero-focus">
       <span class="aero-focus__number">01 / Modelo</span>
       <h3>Representar la planta</h3>
-      <p>Representar los dos ejes, sus parámetros, el acoplamiento y las no linealidades de los rotores.</p>
+      <p>Modelo de cabeceo y guiñada con parámetros de respaldo y dinámica lineal/no lineal.</p>
     </article>
     <article class="aero-focus">
       <span class="aero-focus__number">02 / Agente</span>
       <h3>Formular y entrenar</h3>
-      <p>Definir estados, acciones y recompensa; entrenar Double DQN y documentar sus hiperparámetros.</p>
+      <p>Estado, acciones, recompensa y entrenamiento Double DQN con registros disponibles.</p>
     </article>
     <article class="aero-focus">
       <span class="aero-focus__number">03 / Evaluación</span>
       <h3>Medir el desempeño</h3>
-      <p>Comparar respuestas, incluir perturbaciones y analizar variaciones paramétricas de hasta ±2 % en simulación.</p>
+      <p>Interpretar la evidencia de simulación y distinguirla de pruebas no realizadas en hardware.</p>
     </article>
   </div>
 </section>
@@ -75,15 +75,11 @@ nav_order: 1
     <h2 id="roadmap-heading">Del modelo a la evaluación.</h2>
   </div>
   <nav class="aero-roadmap__grid" aria-label="Secciones del proyecto">
-    <a class="aero-chapter" href="{{ '/pages/01-diseno/' | relative_url }}"><span class="aero-chapter__top">01 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Diseño del sistema<small>Alcance, arquitectura y seguridad</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/02-modelo/' | relative_url }}"><span class="aero-chapter__top">02 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Modelo y entorno<small>Dinámica y parámetros de referencia</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/03-mdp/' | relative_url }}"><span class="aero-chapter__top">03 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Formulación MDP<small>Estados, acciones y recompensa</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/04-entrenamiento/' | relative_url }}"><span class="aero-chapter__top">04 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Entrenamiento DQN<small>Arquitectura y proceso de aprendizaje</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/05-resultados/' | relative_url }}"><span class="aero-chapter__top">05 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Resultados<small>Evidencia y respuestas del sistema</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/06-experimental/' | relative_url }}"><span class="aero-chapter__top">06 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Pruebas experimentales<small>Transferencia y trabajo con hardware</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/07-robustez/' | relative_url }}"><span class="aero-chapter__top">07 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Robustez<small>Variaciones paramétricas ±2 %</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/08-plan/' | relative_url }}"><span class="aero-chapter__top">08 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Plan de trabajo<small>Roles y coordinación del equipo</small></span></a>
-    <a class="aero-chapter" href="{{ '/pages/11-entrega-rubrica/' | relative_url }}"><span class="aero-chapter__top">09 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Entrega y rúbrica<small>Requisitos del repositorio y defensa</small></span></a>
+    <a class="aero-chapter" href="{{ '/pages/01-diseno/' | relative_url }}"><span class="aero-chapter__top">01 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Diseño y modelo<small>Arquitectura, dinámica y parámetros</small></span></a>
+    <a class="aero-chapter" href="{{ '/pages/02-mdp/' | relative_url }}"><span class="aero-chapter__top">02 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Formulación MDP<small>Estado, acciones y recompensa</small></span></a>
+    <a class="aero-chapter" href="{{ '/pages/03-entrenamiento/' | relative_url }}"><span class="aero-chapter__top">03 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Entrenamiento y resultados<small>Políticas, curvas y registros</small></span></a>
+    <a class="aero-chapter" href="{{ '/pages/04-ejecucion/' | relative_url }}"><span class="aero-chapter__top">04 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Ejecución<small>Dependencias y comandos</small></span></a>
+    <a class="aero-chapter" href="{{ '/pages/05-alcance/' | relative_url }}"><span class="aero-chapter__top">05 <span class="aero-chapter__arrow">↗</span></span><span class="aero-chapter__name">Alcance y conclusiones<small>Resultados y límites de evidencia</small></span></a>
   </nav>
 </section>
 
