@@ -12,14 +12,14 @@ permalink: /pages/02-modelo/
 El modelo de la planta representa cabeceo `theta` y guiñada `psi`, con entradas
 de voltaje `Vp` y `Vy`:
 
-\[
+$$
 \begin{aligned}
 J_p\ddot{\theta}+D_p\dot{\theta}+K_{sp}\theta
 &=D_t(K_{pp}V_p+K_{py}cV_y)+\tau_{\theta,d},\\
 J_y\ddot{\psi}+D_y\dot{\psi}
 &=D_t(K_{yy}V_y+K_{yp}cV_p)+\tau_{\psi,d}.
 \end{aligned}
-\]
+$$
 
 El archivo `aero2_params.json` no está incluido en el repositorio. Por ello, la
 configuración actual usa los valores típicos de respaldo definidos en
@@ -49,14 +49,14 @@ planta experimental.
 El entorno también permite una variante no lineal, que reemplaza el término
 restaurador lineal de cabeceo por `Ksp sin(theta)`:
 
-\[
+$$
 \begin{aligned}
 J_p\ddot{\theta}+D_p\dot{\theta}+K_{sp}\sin(\theta)
 &=D_t(K_{pp}V_p+K_{py}cV_y)+\tau_{\theta,d},\\
 J_y\ddot{\psi}+D_y\dot{\psi}
 &=D_t(K_{yy}V_y+K_{yp}cV_p)+\tau_{\psi,d}.
 \end{aligned}
-\]
+$$
 
 El modelo no lineal conserva la ecuación de guiñada y sustituye la rigidez
 lineal de cabeceo por `Ksp sin(theta)`. La caracterización de zona muerta,
@@ -81,13 +81,10 @@ La clase `Aero2Env`:
 El muestreo nominal es `Ts = 0.002 s`. En las políticas guardadas, la acción se
 repite diez pasos y la red decide cada 20 ms.
 
-## Identificación y validación pendientes
+## Alcance de identificación
 
-Para validar la planta deben añadirse al repositorio:
-
-- condiciones de prueba;
-- curvas de entrada/salida;
-- método de identificación;
-- comparación con parámetros identificados;
-- comparación entre respuesta simulada e experimental ante la misma entrada.
+El repositorio no incluye datos de identificación ni una comparación
+reproducible entre la respuesta simulada y la planta experimental. Los
+parámetros de la tabla son valores típicos de respaldo, no mediciones del
+equipo utilizado.
 

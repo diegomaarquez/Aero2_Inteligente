@@ -13,10 +13,9 @@ acciones de voltaje para los dos rotores.
 
 ## Objetivo de control
 
-La política entrenada actualmente regula ambos ángulos alrededor del equilibrio.
-El estado implementado no incluye una referencia variable; por eso, el
-seguimiento de consignas de cabeceo es un objetivo pendiente de incorporar al
-MDP. En ambos ejes se deben mantener:
+La política entrenada regula ambos ángulos alrededor del equilibrio. El estado
+implementado no incluye una referencia variable, por lo que no realiza
+seguimiento de consignas de cabeceo. En ambos ejes se mantienen:
 
 - voltajes dentro de ±24 V;
 - aceleraciones y velocidades dentro de límites seguros;

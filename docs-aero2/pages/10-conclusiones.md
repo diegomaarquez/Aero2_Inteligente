@@ -26,14 +26,9 @@ Las diferencias actuales pueden provenir de:
 - retardos de comunicación y muestreo;
 - topes, cableado y holguras mecánicas.
 
-## Recomendaciones
+## Síntesis
 
-- validar el entorno contra entradas idénticas en simulación y planta;
-- identificar experimentalmente zona muerta, saturación y asimetría;
-- incorporar el error de referencia en el estado;
-- usar semillas y episodios deterministas;
-- aplicar domain randomization dentro de un rango justificable;
-- comparar contra PID/LQR con la misma métrica;
-- completar el barrido ±2 %;
-- documentar todas las pruebas físicas y errores;
-- conservar pesos, CSV, código y versiones Git para trazabilidad.
+Los resultados disponibles permiten revisar la regulación en simulación y el
+proceso de entrenamiento. No acreditan seguimiento de referencias variables,
+identificación experimental, robustez paramétrica ni validación del agente en
+hardware; esas conclusiones quedan fuera del alcance de la evidencia incluida.

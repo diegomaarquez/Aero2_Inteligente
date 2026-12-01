@@ -1,3 +1,15 @@
 <link rel="stylesheet" href="{{ '/assets/css/custom.css?v=20261201-team1-2dof' | relative_url }}">
 <meta name="base-url" content="{{ site.baseurl }}">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']]
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script defer src="{{ '/assets/js/aero-ui.js?v=20261126-tech1' | relative_url }}"></script>

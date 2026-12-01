@@ -13,6 +13,9 @@ lang: es
 
 permalink: pretty
 
+kramdown:
+  math_engine: mathjax
+
 exclude:
   - "README.md"
   - "Gemfile"

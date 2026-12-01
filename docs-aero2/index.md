@@ -40,7 +40,7 @@ nav_order: 1
   </div>
   <div>
     <small>Objetivo</small>
-    <strong>Regulación de los dos ejes; seguimiento de referencia pendiente en el agente</strong>
+    <strong>Regulación de los dos ejes alrededor del equilibrio</strong>
   </div>
 </div>
 
@@ -49,7 +49,7 @@ nav_order: 1
     <p class="aero-eyebrow">El reto</p>
     <h2 id="project-heading">Aprender una política que responda al movimiento real.</h2>
   </div>
-  <p class="aero-section-intro">El trabajo se centra exclusivamente en la planta Aero 2 del Equipo 1. El modelo y el agente contemplan cabeceo y guiñada; el agente entrenado regula ambos ejes alrededor del equilibrio. La observación actual no incluye una referencia variable, por lo que el seguimiento de consignas aún requiere ampliar el MDP.</p>
+  <p class="aero-section-intro">El trabajo se centra exclusivamente en la planta Aero 2 del Equipo 1. El modelo y el agente contemplan cabeceo y guiñada; el agente entrenado regula ambos ejes alrededor del equilibrio. La observación actual no incluye una referencia variable, así que las políticas documentadas no realizan seguimiento de consignas.</p>
   <div class="aero-focus-grid">
     <article class="aero-focus">
       <span class="aero-focus__number">01 / Modelo</span>
@@ -91,16 +91,16 @@ nav_order: 1
   <div>
     <p class="aero-eyebrow">Estado de la evidencia</p>
     <h2 id="evidence-heading">Resultados con trazabilidad.</h2>
-    <p>Se distingue entre implementación disponible y trabajo que todavía requiere evidencia verificable. Los resultados experimentales no se presentan como completos si no están respaldados por datos.</p>
+    <p>La tabla resume los recursos que contiene el repositorio. La simulación y las pruebas físicas se reportan por separado.</p>
   </div>
   <table>
     <thead><tr><th>Elemento</th><th>Estado documentado</th></tr></thead>
     <tbody>
       <tr><td>Entorno de simulación y agente Double DQN</td><td>Implementado</td></tr>
       <tr><td>Políticas y registros de entrenamiento</td><td>Disponibles</td></tr>
-      <tr><td>Identificación experimental del rotor</td><td>Pendiente de evidencia</td></tr>
-      <tr><td>Validación del agente en planta real</td><td>Pendiente de evidencia</td></tr>
-      <tr><td>Evaluación reproducible de robustez ±2 %</td><td>Pendiente de evidencia</td></tr>
+      <tr><td>Identificación experimental del rotor</td><td>Sin datos incluidos</td></tr>
+      <tr><td>Validación del agente en planta real</td><td>Sin resultados incluidos</td></tr>
+      <tr><td>Evaluación reproducible de robustez ±2 %</td><td>Sin reporte incluido</td></tr>
     </tbody>
   </table>
 </section>

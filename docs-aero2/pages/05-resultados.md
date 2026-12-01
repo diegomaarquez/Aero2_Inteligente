@@ -95,18 +95,3 @@ combinar las ejecuciones ni atribuir cada evaluación a un checkpoint sin
 verificar sus metadatos. Para comparar las políticas se usan los metadatos de
 los JSON y las evaluaciones correctamente registradas.
 
-## Curvas pendientes
-
-El entregable debe incluir en esta sección:
-
-1. retorno acumulado por episodio;
-2. promedio móvil de los últimos 20 episodios;
-3. evaluación determinista;
-4. `theta`, `psi`, sus velocidades y voltajes ante cambios de referencia;
-5. respuesta ante perturbaciones;
-6. comparación contra PID/LQR;
-7. comparación contra agente nominal bajo variación de parámetros.
-
-La generación de tablas y gráficas reproducibles debe guardar las semillas,
-el CSV crudo y el script utilizado.
-
