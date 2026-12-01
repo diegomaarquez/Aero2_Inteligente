@@ -1,14 +1,14 @@
 :root {
-  --paper: #07111f;
-  --paper-deep: #0c1a2b;
+  --paper: #f6f2e9;
+  --paper-deep: #eee8dc;
   --white: #ffffff;
-  --ink: #f6fbff;
-  --ink-soft: #dce9f6;
-  --muted: #bdd0e3;
-  --line: rgba(139, 176, 210, .2);
-  --accent: #31d9ff;
-  --accent-dark: #00a9d1;
-  --accent-violet: #9c8bff;
+  --ink: #172a3d;
+  --ink-soft: #293f54;
+  --muted: #435a70;
+  --line: rgba(33, 57, 79, .18);
+  --accent: #006580;
+  --accent-dark: #00516b;
+  --accent-violet: #6652a3;
   --nav-width: 258px;
   --link-color: var(--accent);
 }
@@ -26,7 +26,7 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 82% 4%, rgba(35, 122, 176, .13), transparent 34rem),
+    radial-gradient(ellipse at 82% 4%, rgba(35, 122, 176, .08), transparent 34rem),
     var(--paper) !important;
   color: var(--ink) !important;
   font-family: Inter, "Segoe UI", "Helvetica Neue", sans-serif;
@@ -38,8 +38,8 @@ body::before {
   z-index: 0;
   inset: 0;
   background-image:
-    linear-gradient(rgba(107, 165, 203, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(107, 165, 203, .045) 1px, transparent 1px);
+    linear-gradient(rgba(33, 57, 79, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 57, 79, .035) 1px, transparent 1px);
   background-size: 44px 44px;
   content: "";
   pointer-events: none;
@@ -149,7 +149,7 @@ a:visited {
 }
 
 a:hover {
-  color: #a4efff !important;
+  color: #075d79 !important;
   text-decoration-color: currentColor;
 }
 
@@ -236,7 +236,7 @@ button:focus-visible {
 }
 
 .aero-rail__brand-copy small {
-  color: var(--muted);
+  color: #aebed0;
   font-size: .63rem;
   font-weight: 650;
   letter-spacing: .13em;
@@ -340,7 +340,7 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-  color: #8ba2b8;
+  color: #40566d;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: .65rem;
   font-weight: 650;
@@ -404,7 +404,7 @@ button:focus-visible {
 .aero-hero h1 span {
   display: block;
   margin-left: .34em;
-  background: linear-gradient(95deg, var(--accent), #9bceff 54%, var(--accent-violet));
+  background: linear-gradient(95deg, var(--accent), #52778b 54%, var(--accent-violet));
   background-clip: text;
   color: transparent !important;
   -webkit-background-clip: text;
@@ -413,7 +413,7 @@ button:focus-visible {
 .aero-hero__lead {
   max-width: 510px;
   margin: 34px 0 29px;
-  color: #aabed2 !important;
+  color: var(--ink-soft) !important;
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   line-height: 1.8;
 }
@@ -434,10 +434,10 @@ button:focus-visible {
   gap: 16px;
   overflow: hidden;
   padding: 0 18px;
-  border: 1px solid rgba(49, 217, 255, .65);
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: linear-gradient(105deg, rgba(49, 217, 255, .19), rgba(49, 217, 255, .06));
-  color: #dffaff !important;
+  background: linear-gradient(105deg, var(--accent), var(--accent-dark));
+  color: #ffffff !important;
   font-size: .8rem;
   font-weight: 750;
   text-decoration: none !important;
@@ -455,7 +455,7 @@ button:focus-visible {
 
 .aero-button:hover {
   transform: translateY(-3px);
-  background: rgba(49, 217, 255, .2);
+  background: var(--accent-dark);
   box-shadow: 0 8px 26px rgba(49, 217, 255, .16);
   color: #fff !important;
 }
@@ -574,7 +574,7 @@ button:focus-visible {
 .aero-project-line small {
   display: block;
   margin-bottom: 9px;
-  color: #819ab1;
+  color: #40566d;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: .6rem;
   font-weight: 750;
@@ -716,7 +716,7 @@ button:focus-visible {
   justify-content: space-between;
   padding: 18px 22px 18px 0;
   border-bottom: 1px solid rgba(173, 209, 235, .2);
-  color: var(--ink) !important;
+  color: #edf8ff !important;
   text-decoration: none !important;
   transition: padding .25s ease, background .25s ease, box-shadow .25s ease;
 }
@@ -799,7 +799,7 @@ button:focus-visible {
 
 .main th,
 .page-content th {
-  color: #d7edff !important;
+  color: #172a3d !important;
   background: rgba(49, 217, 255, .06);
   font-size: .68rem;
   letter-spacing: .06em;
