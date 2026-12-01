@@ -82,12 +82,18 @@ evaluación con parámetros identificados.
 
 ### Integridad de los registros
 
-`training_log_refined.csv` contiene registros de los episodios 1071–3062. El
-archivo `training_log.csv` no es una serie limpia: tiene episodios duplicados
-de distintas ejecuciones y 480 filas con una columna de evaluación adicional
-que no aparece en su encabezado. Para comparar las políticas se usaron los
-metadatos de los JSON y las evaluaciones correctamente registradas, no se
-interpretó ese CSV como un único entrenamiento continuo.
+`training_log.csv` contiene 6.926 filas repartidas en cuatro ejecuciones
+(5.000, 480, 1.274 y 172 episodios). El contador vuelve a 1 al comenzar cada
+bloque. Las primeras 5.000 filas tienen cuatro columnas; las 1.926 restantes
+añaden la evaluación greedy, aunque el encabezado del archivo no declara esa
+quinta columna. Por eso la tabla de entrenamiento deja vacía la evaluación
+cuando no está registrada y muestra los límites de cada bloque por separado.
+
+`training_log_refined.csv` contiene registros de los episodios 1071–3062. Como
+los registros no incluyen un identificador de política común, no se deben
+combinar las ejecuciones ni atribuir cada evaluación a un checkpoint sin
+verificar sus metadatos. Para comparar las políticas se usan los metadatos de
+los JSON y las evaluaciones correctamente registradas.
 
 ## Curvas pendientes
 

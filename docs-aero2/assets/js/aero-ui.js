@@ -137,4 +137,85 @@
       element.classList.add('visible');
     });
   }
+
+  const trainingLog = document.querySelector('.aero-training-log');
+  if (trainingLog) {
+    const tableBody = trainingLog.querySelector('tbody');
+    const status = trainingLog.querySelector('.aero-training-log__status');
+    const previousButton = trainingLog.querySelector('[data-log-previous]');
+    const nextButton = trainingLog.querySelector('[data-log-next]');
+    const pageLabel = trainingLog.querySelector('[data-log-page]');
+    const pageSize = 100;
+    let rows = [];
+    let page = 0;
+    let loaded = false;
+    let loading = false;
+
+    function renderLogPage() {
+      const start = page * pageSize;
+      const pageRows = rows.slice(start, start + pageSize);
+      tableBody.replaceChildren();
+
+      pageRows.forEach(function (row) {
+        const tableRow = document.createElement('tr');
+        for (let column = 0; column < 6; column += 1) {
+          const cell = document.createElement('td');
+          const value = column === 0 ? row[0] : row[column] || '';
+          cell.textContent = !value || value.toLowerCase() === 'nan' ? '—' : value;
+          tableRow.appendChild(cell);
+        }
+        tableBody.appendChild(tableRow);
+      });
+
+      const end = Math.min(start + pageSize, rows.length);
+      pageLabel.textContent = 'Filas ' + (start + 1) + '-' + end + ' de ' + rows.length;
+      previousButton.disabled = page === 0;
+      nextButton.disabled = end >= rows.length;
+    }
+
+    async function loadTrainingLog() {
+      loading = true;
+      status.textContent = 'Cargando el registro...';
+      try {
+        const response = await fetch(trainingLog.dataset.csvUrl);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const content = (await response.text()).replace(/^\uFEFF/, '').trim();
+        const lines = content.split(/\r?\n/);
+        if (lines.length < 2) throw new Error('El CSV no contiene filas de datos');
+        let runNumber = 0;
+        let previousEpisode = null;
+        rows = lines.slice(1).map(function (line) {
+          const values = line.split(',');
+          const episode = Number(values[0]);
+          if (previousEpisode === null || episode <= previousEpisode) runNumber += 1;
+          previousEpisode = episode;
+          return [String(runNumber)].concat(values);
+        });
+        loaded = true;
+        status.textContent = 'Registro cargado: ' + rows.length + ' filas de ' + runNumber + ' ejecuciones.';
+        renderLogPage();
+      } catch (error) {
+        console.error('No se pudo cargar training_log.csv:', error);
+        status.textContent = 'No se pudo cargar la tabla. Usa el enlace para descargar el CSV completo.';
+      } finally {
+        loading = false;
+      }
+    }
+
+    previousButton.addEventListener('click', function () {
+      if (page > 0) {
+        page -= 1;
+        renderLogPage();
+      }
+    });
+    nextButton.addEventListener('click', function () {
+      if ((page + 1) * pageSize < rows.length) {
+        page += 1;
+        renderLogPage();
+      }
+    });
+    trainingLog.addEventListener('toggle', function () {
+      if (trainingLog.open && !loaded && !loading) loadTrainingLog();
+    });
+  }
 })();

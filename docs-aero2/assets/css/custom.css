@@ -823,6 +823,74 @@ button:focus-visible {
   line-height: 1.55;
 }
 
+.aero-training-log {
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.aero-training-log > summary {
+  padding: 14px 18px;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.aero-training-log[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.aero-training-log__body {
+  padding: 12px 18px 18px;
+}
+
+.aero-training-log__table-wrap {
+  max-height: 26rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+
+.aero-training-log__table-wrap table {
+  min-width: 820px;
+  margin: 0;
+}
+
+.aero-training-log__table-wrap th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+
+.aero-training-log__table-wrap td,
+.aero-training-log__table-wrap th {
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.aero-training-log__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.aero-training-log__controls button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.aero-training-log__controls button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
 .aero-evidence table { margin: 0; }
 
 .main table,
