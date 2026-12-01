@@ -7,6 +7,21 @@ permalink: /pages/03-entrenamiento/
 
 # Entrenamiento y resultados
 
+## Simulador desarrollado por el equipo
+
+El entorno de la imagen es el simulador del Aero 2 que diseñamos e
+implementamos como equipo. Combina una representación 3D de la planta con
+controles para reiniciar e introducir perturbaciones, y paneles para observar
+los ángulos de cabeceo y guiñada, los voltajes y el retorno de entrenamiento.
+En este simulador entrenamos el agente Double DQN antes de probarlo en el
+hardware físico: los episodios permiten que la política interactúe con el
+modelo mientras observamos su respuesta y evolución.
+
+<figure class="aero-results-figure">
+  <img src="{{ '/assets/Simulador.jpeg' | relative_url }}" alt="Simulador 3D del Quanser Aero 2 desarrollado por el equipo, con controles y gráficas de ángulos, voltajes y retorno de entrenamiento">
+  <figcaption>Simulador del Aero 2 diseñado e implementado por el equipo y utilizado como entorno para entrenar y observar el agente Double DQN.</figcaption>
+</figure>
+
 ## Algoritmo
 
 Se implementa Double DQN con red en línea y red objetivo:
