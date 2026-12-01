@@ -130,12 +130,13 @@ una arquitectura o checkpoint concreto.
 
 ## Respuesta de la planta
 
-La siguiente captura muestra las señales de cabeceo, guiñada y sus entradas de
+Las siguientes gráficas corresponden a pruebas realizadas en la planta física
+Quanser Aero 2 y muestran las señales de cabeceo, guiñada y sus entradas de
 control en una ventana aproximada de 0 a 26,7 s:
 
 <figure class="aero-results-figure">
   <img src="{{ '/assets/graficas.png' | relative_url }}" alt="Gráficas de yaw, entrada de yaw, cabeceo y entrada de cabeceo de la planta Aero 2">
-  <figcaption>Arriba: yaw y su entrada de control. Abajo: cabeceo y su entrada de control.</figcaption>
+  <figcaption>Registro experimental en el Aero 2 real. Arriba: yaw y su entrada de control. Abajo: cabeceo y su entrada de control.</figcaption>
 </figure>
 
 Yaw presenta una caída alrededor de los 11 s y después retorna gradualmente
@@ -159,18 +160,19 @@ mejor; la evaluación refinada registrada no supera la mejor evaluación base.
 Los JSON no guardan los parámetros físicos de la evaluación, así que las
 cifras no deben interpretarse como validación con parámetros identificados.
 
-## Demostración
+## Prueba en hardware
 
-El video muestra una demostración de estabilización y recuperación de la
-planta Aero 2. Documenta el comportamiento de la planta, no una ejecución
-verificable de la política DQN.
+El agente de control se probó en la planta física Aero 2. El video y las
+gráficas documentan esa prueba; en el video se observa la estabilización y la
+recuperación del sistema después de una perturbación. Los registros no indican
+qué checkpoint o versión exacta de la política se usó en hardware.
 
 <figure class="aero-results-figure">
   <video controls playsinline preload="metadata" aria-label="Demostración de estabilización y recuperación de la planta Aero 2">
     <source src="{{ '/assets/demostracion.mp4' | relative_url }}" type="video/mp4">
     Tu navegador no admite video HTML5. <a href="{{ '/assets/demostracion.mp4' | relative_url }}">Descargar la demostración</a>.
   </video>
-  <figcaption>Demostración de la planta Aero 2 con Simulink y señales de MATLAB visibles.</figcaption>
+  <figcaption>Prueba en hardware Aero 2 con Simulink y señales de MATLAB visibles.</figcaption>
 </figure>
 
 ### Integridad de los registros

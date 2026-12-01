@@ -64,7 +64,7 @@ nav_order: 1
     <article class="aero-focus">
       <span class="aero-focus__number">03 / Evaluación</span>
       <h3>Medir el desempeño</h3>
-      <p>Interpretar la evidencia de simulación y distinguirla de pruebas no realizadas en hardware.</p>
+      <p>Revisar el entrenamiento y las pruebas del agente realizadas en el Aero 2 real.</p>
     </article>
   </div>
 </section>
@@ -87,7 +87,7 @@ nav_order: 1
   <div>
     <p class="aero-eyebrow">Estado de la evidencia</p>
     <h2 id="evidence-heading">Resultados con trazabilidad.</h2>
-    <p>La tabla resume los recursos que contiene el repositorio. La simulación y las pruebas físicas se reportan por separado.</p>
+    <p>La tabla resume la implementación, los registros de simulación y la evidencia experimental disponible.</p>
   </div>
   <table>
     <thead><tr><th>Elemento</th><th>Estado documentado</th></tr></thead>
@@ -95,7 +95,7 @@ nav_order: 1
       <tr><td>Entorno de simulación y agente Double DQN</td><td>Implementado</td></tr>
       <tr><td>Políticas y registros de entrenamiento</td><td>Disponibles</td></tr>
       <tr><td>Identificación experimental del rotor</td><td>Sin datos incluidos</td></tr>
-      <tr><td>Validación del agente en planta real</td><td>Sin resultados incluidos</td></tr>
+      <tr><td>Prueba del agente en el Aero 2 real</td><td>Video y gráficas disponibles</td></tr>
       <tr><td>Evaluación reproducible de robustez ±2 %</td><td>Sin reporte incluido</td></tr>
     </tbody>
   </table>

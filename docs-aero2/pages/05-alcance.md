@@ -11,17 +11,18 @@ permalink: /pages/05-alcance/
 
 El proyecto incluye un entorno de simulación de dos ejes, variantes lineal y
 no lineal del modelo, un entrenador Double DQN y políticas exportadas. Hay
-registros de entrenamiento, gráficas de simulación y un video de la planta.
+registros de entrenamiento, además de gráficas y video de pruebas realizadas
+en la planta física Aero 2.
 
 ## Límites de la evidencia
 
-Las gráficas de resultados no incluyen referencias ni todas las unidades
-necesarias para calcular métricas de seguimiento. El video no acredita una
-prueba del agente DQN en hardware. Tampoco se incluyen identificación
+Las gráficas no incluyen referencias ni todas las unidades necesarias para
+calcular métricas de seguimiento. Tampoco se incluyen identificación
 experimental de parámetros ni un análisis reproducible de robustez ±2 %.
-Además, las políticas regulan alrededor del equilibrio y no siguen referencias
-variables.
+Las políticas documentadas regulan alrededor del equilibrio y no siguen
+referencias variables.
 
-Por tanto, los resultados sustentan el entrenamiento y la regulación en
-simulación, pero no una transferencia validada al equipo físico. Los parámetros
-usados son valores típicos de respaldo y pueden diferir de la planta real.
+El agente se probó en el Aero 2 real, como muestran el video y las gráficas.
+Los archivos disponibles no relacionan esa prueba con un checkpoint concreto.
+Además, los parámetros usados por el simulador son valores típicos de respaldo
+y no una identificación de la planta experimental.

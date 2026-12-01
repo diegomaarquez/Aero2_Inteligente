@@ -39,8 +39,8 @@ use el mismo `baseurl` que GitHub Pages.
 ## Controles del visor
 
 El visor permite orbitar con el ratón, acercar con la rueda y cambiar entre
-política, cero, aleatoria y control manual. Los controles deben usarse solo
-en la simulación hasta que se valide el hardware.
+política, cero, aleatoria y control manual dentro de la simulación. Estos
+controles no configuran ni sustituyen las pruebas realizadas en el hardware.
 
 ## Documentos fuente
 
