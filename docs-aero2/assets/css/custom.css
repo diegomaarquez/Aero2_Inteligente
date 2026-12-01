@@ -1,10 +1,10 @@
 :root {
   --paper: #07111f;
   --paper-deep: #0c1a2b;
-  --white: #f2f8ff;
-  --ink: #eaf4ff;
-  --ink-soft: #b6c8dc;
-  --muted: #8299b2;
+  --white: #ffffff;
+  --ink: #f6fbff;
+  --ink-soft: #dce9f6;
+  --muted: #bdd0e3;
   --line: rgba(139, 176, 210, .2);
   --accent: #31d9ff;
   --accent-dark: #00a9d1;
