@@ -14,7 +14,7 @@ nav_order: 1
     <p class="aero-eyebrow">Control inteligente · Equipo 1</p>
     <h1 id="aero-title">Control<br><span>en vuelo.</span></h1>
     <p class="aero-hero__lead">Diseño, entrenamiento y evaluación de un agente Double DQN para regular los dos ejes de la plataforma Quanser Aero 2.</p>
-    <p class="aero-hero__team"><strong>Integrantes:</strong> Joshua Abdiel Barragan Guardado · Diego Bravo Erez · Diego Marquez Alemán · Javier Lachica y Sanchez</p>
+    <p class="aero-hero__team"><strong>Integrantes:</strong> Joshua Abdiel Barragan Guardado · Diego Bravo Pérez · Diego Marquez Alemán · Javier Lachica y Sanchez</p>
     <div class="aero-hero__actions">
       <a class="aero-button" href="{{ '/pages/01-diseno/' | relative_url }}">Explorar el proyecto <span aria-hidden="true">→</span></a>
       <a class="aero-text-link" href="{{ '/pages/05-resultados/' | relative_url }}">Ver resultados disponibles</a>
