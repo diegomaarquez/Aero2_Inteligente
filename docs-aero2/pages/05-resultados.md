@@ -9,13 +9,35 @@ permalink: /pages/05-resultados/
 
 ## Evidencia disponible
 
-La siguiente figura ya está integrada en el proyecto:
+La planta tiene dos grados de libertad: cabeceo (`theta`) y yaw (`psi`).
+La imagen reúne ambos ángulos y las señales de control asociadas:
 
-![Gráfica de resultados](../assets/graficas.png)
+<figure class="aero-results-figure">
+  <img src="{{ '/assets/graficas.png' | relative_url }}" alt="Cuatro gráficas de la planta Aero 2: ángulo yaw psi, entrada de control VYaw_Gain1, ángulo de cabeceo theta y entrada de control VPitch_Gain.">
+  <figcaption>Señales registradas en una ventana aproximada de 0 a 26,7 s. Arriba: yaw y su entrada de control. Abajo: cabeceo y su entrada de control.</figcaption>
+</figure>
 
-El archivo [graficas.png](../assets/graficas.png) debe interpretarse junto con
-la configuración exacta utilizada; no reemplaza las curvas exportadas de
-planta real ni una tabla con semillas y condiciones iniciales.
+## Lectura de las gráficas
+
+- **Yaw (`psi`):** se mantiene cerca de cero al inicio; alrededor de los 11 s
+  presenta una caída pronunciada, seguida de una excursión positiva y un
+  retorno gradual hacia cero.
+- **Entrada de yaw (`VYaw_Gain1`):** cambia de forma escalonada y presenta
+  acciones positivas y negativas durante el transitorio, antes de volver a
+  valores cercanos a su nivel inicial.
+- **Cabeceo (`theta`):** muestra oscilaciones marcadas; alcanza un pico
+  positivo cercano a los 12 s y uno negativo poco después, seguido de otra
+  oscilación positiva y un retorno gradual hacia cero.
+- **Entrada de cabeceo (`VPitch_Gain`):** tiene variaciones rápidas y acciones
+  de mayor magnitud durante las oscilaciones del cabeceo.
+
+La captura permite reconocer las dos salidas angulares y sus entradas de
+control, pero no muestra una referencia superpuesta ni identifica las unidades
+de las señales `Gain`. Por ello, no basta para calcular error de seguimiento,
+sobreimpulso o desempeño del controlador. Para evaluar esos indicadores se
+deben conservar las referencias, unidades, configuración y datos originales;
+la imagen por sí sola no sustituye las curvas exportadas ni los registros
+reproducibles.
 
 ## Entrenamientos registrados
 

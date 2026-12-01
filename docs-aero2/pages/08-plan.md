@@ -9,7 +9,8 @@ permalink: /pages/08-plan/
 
 Los equipos asignados al Aero 2 son:
 
-- **Equipo 1:** Diego Bravo, Joshua, Diego Márquez y Javier.
+- **Equipo 1:** Joshua Abdiel Barragan Guardado, Diego Bravo Erez,
+  Diego Marquez Alemán y Javier Lachica y Sánchez.
 - **Equipo 2:** Omar, Valerie y Regina.
 
 Debe registrarse qué integrantes corresponden a cada rol dentro de su equipo.

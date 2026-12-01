@@ -786,6 +786,27 @@ button:focus-visible {
   color: var(--muted) !important;
 }
 
+.aero-results-figure {
+  margin: 1.5rem 0 2.5rem;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #10141c;
+}
+
+.aero-results-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.aero-results-figure figcaption {
+  margin-top: 9px;
+  color: #dce9f6;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
 .aero-evidence table { margin: 0; }
 
 .main table,
