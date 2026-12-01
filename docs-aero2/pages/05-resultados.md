@@ -39,6 +39,21 @@ deben conservar las referencias, unidades, configuración y datos originales;
 la imagen por sí sola no sustituye las curvas exportadas ni los registros
 reproducibles.
 
+## Demostración en la planta Aero 2
+
+En el video se observa la planta estabilizada; después se aplica una
+perturbación manual y el sistema vuelve a su estado inicial. Al fondo se ven
+Simulink y las gráficas de MATLAB correspondientes a las señales mostradas en
+la captura anterior.
+
+<figure class="aero-results-figure">
+  <video controls playsinline preload="metadata" aria-label="Demostración de estabilización y recuperación de la planta Aero 2 después de una perturbación manual">
+    <source src="{{ '/assets/demostracion.mp4' | relative_url }}" type="video/mp4">
+    Tu navegador no admite video HTML5. <a href="{{ '/assets/demostracion.mp4' | relative_url }}">Descargar la demostración</a>.
+  </video>
+  <figcaption>La planta recupera su estado inicial tras la perturbación manual; Simulink y las gráficas de MATLAB permanecen visibles al fondo.</figcaption>
+</figure>
+
 ## Entrenamientos registrados
 
 | Política | Episodios registrados | Arquitectura | Evaluación disponible |

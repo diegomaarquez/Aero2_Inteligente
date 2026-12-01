@@ -800,6 +800,12 @@ button:focus-visible {
   height: auto;
 }
 
+.aero-results-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .aero-results-figure figcaption {
   margin-top: 9px;
   color: #dce9f6;

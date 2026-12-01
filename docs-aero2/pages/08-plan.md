@@ -7,11 +7,10 @@ permalink: /pages/08-plan/
 
 # Plan de trabajo
 
-Los equipos asignados al Aero 2 son:
+Este proyecto corresponde únicamente al Equipo 1 asignado a la planta Aero 2:
 
-- **Equipo 1:** Joshua Abdiel Barragan Guardado, Diego Bravo Erez,
+- Joshua Abdiel Barragan Guardado, Diego Bravo Erez,
   Diego Marquez Alemán y Javier Lachica y Sánchez.
-- **Equipo 2:** Omar, Valerie y Regina.
 
 Debe registrarse qué integrantes corresponden a cada rol dentro de su equipo.
 El repositorio debe demostrar que todos participaron en integración, pruebas
