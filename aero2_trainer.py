@@ -1,8 +1,3 @@
-"""Entrenamiento DQN (Double DQN, NumPy puro) del Quanser Aero 2. Escribe live_policy.json cada episodio,
-que el visor web recarga en vivo.   python aero2_trainer.py --episodes 800
-Hiperparametros equivalentes a tu ent_rl.m: gamma .99, buffer 1e5, batch 128, target cada 100, Adam 1e-3,
-grad-clip 1, epsilon 1 -> 0.05 con decay 1e-4, red 4-64-64-9.
-Desviaciones (necesarias para que aprenda): condicion inicial aleatoria, action_repeat y integrator_gain (ver README)."""
 import argparse, json, os, time, csv, signal, uuid, glob, shutil
 import numpy as np
 from aero2_params import Aero2Params
@@ -56,11 +51,6 @@ class Adam:
 
 
 def export(net, action_set, path, meta):
-    """Publica un JSON completo sin perder el entrenamiento si Windows bloquea el destino.
-
-    En Windows os.replace puede fallar si otro proceso tiene abierto el JSON.
-    Si eso ocurre, se publica un snapshot versionado y el visor lo detecta.
-    """
     layers = []
     for i in range(len(net.W)):
         layers.append({"type": "fc", "W": net.W[i].tolist(), "b": net.b[i].tolist()})
@@ -83,7 +73,7 @@ def export(net, action_set, path, meta):
                 if attempt < 4:
                     time.sleep(0.05 * (attempt + 1))
         else:
-            # El nombre de destino es nuevo: no hay lector que pueda bloquearlo.
+                                                                                
             result = path + ".snapshot-" + uuid.uuid4().hex + ".json"
             os.replace(tmp, result)
             print("[guardado] Windows bloqueó %s; snapshot seguro: %s" % (path, result), flush=True)
@@ -91,7 +81,7 @@ def export(net, action_set, path, meta):
         if os.path.exists(tmp):
             try: os.unlink(tmp)
             except OSError: pass
-    # Evitar crecimiento ilimitado y no tocar snapshots abiertos por el visor.
+                                                                              
     snapshots = sorted(glob.glob(path + ".snapshot-*.json"), key=os.path.getmtime, reverse=True)
     for old in snapshots[5:]:
         try: os.unlink(old)
@@ -100,7 +90,6 @@ def export(net, action_set, path, meta):
 
 
 def import_policy(path, expected_obs, expected_actions, action_set):
-    """Importa pesos exportados; comprueba geometría, acciones y activación ReLU."""
     from aero2_policy import MLPPolicy
     policy = MLPPolicy.from_json(path)
     fc = [layer for layer in policy.layers if layer["type"] == "fc"]
@@ -124,7 +113,6 @@ def import_policy(path, expected_obs, expected_actions, action_set):
 
 
 def widen_preserving_function(source, new_hidden, rng):
-    """Net2Wider: duplica neuronas y distribuye sus pesos salientes, sin cambiar Q(s,a)."""
     old_sizes = [source.W[0].shape[1]] + [w.shape[0] for w in source.W]
     desired = [old_sizes[0]] + list(new_hidden) + [old_sizes[-1]]
     if len(desired) != len(old_sizes):
@@ -187,7 +175,7 @@ def main():
     a = ap.parse_args()
     if a.episodes < 1 or a.eval_every < 1 or a.eval_episodes < 1 or a.save_every < 1:
         ap.error("episodios y frecuencias deben ser positivos")
-    # Los pesos originales NUNCA se pierden aunque un usuario reutilice rutas de salida.
+                                                                                        
     if a.resume:
         source = os.path.abspath(a.resume)
         for destination in (a.final_file, a.best_file, a.live_file):
@@ -198,7 +186,7 @@ def main():
                 break
     rng = np.random.default_rng(a.seed)
     previous_meta = {}
-    # Recuperar parámetros importantes para NO cambiar accidentalmente la dinámica.
+                                                                                   
     if a.resume:
         with open(a.resume, encoding="utf-8") as f:
             previous_meta = json.load(f).get("meta", {})
@@ -242,19 +230,19 @@ def main():
     signal.signal(signal.SIGINT,on_signal); signal.signal(signal.SIGTERM,on_signal)
     old_ep=int(previous_meta.get("episodio_entrenamiento",0)) if a.resume else 0
     base_meta={"action_repeat":a.action_repeat,"integrator_gain":a.integrator_gain,"entrenador":"python", "obs_voltage":not a.no_obs_voltage,"model":a.model,"lr":a.lr,"resume_source":a.resume or "", "hidden":[w.shape[0] for w in q.W[:-1]]}
-    # Guardar la nueva red inicial sin sobrescribir la fuente de entrenamiento.
+                                                                               
     export(q,env.action_set,a.live_file,dict(base_meta,episodio_entrenamiento=old_ep))
     log_exists=os.path.exists(a.log_file) and os.path.getsize(a.log_file)>0
     log=open(a.log_file,"a",newline="",encoding="utf-8")
     lw=csv.writer(log)
     if not log_exists: lw.writerow(["episode","return","avg20","epsilon","evaluation"])
     returns=[]; best=-float("inf"); last_ep=old_ep; last_eval=float("nan")
-    # Valorar el modelo anterior con los mismos seeds que los futuros modelos.
+                                                                              
     seeds=list(range(101,101+a.eval_episodes))
     if a.resume:
         best=evaluate_policy(q,env,seeds)
         print(f"[evaluación] política recuperada: {best:.3f} (sin exploración, {len(seeds)} episodios)",flush=True)
-        # El mejor archivo nuevo se publica solo fuera de la fuente si coinciden rutas.
+                                                                                       
         if os.path.abspath(a.best_file)!=os.path.abspath(a.resume):
             export(q,env.action_set,a.best_file,dict(base_meta,episodio_entrenamiento=old_ep,evaluacion=best))
     t0=time.time()
@@ -275,7 +263,7 @@ def main():
                     a_star=np.argmax(q.forward(S2[idx])[0],axis=1)
                     y=R[idx]+a.gamma*(1-D[idx])*qn_t[np.arange(B),a_star]
                     qs,acts=q.forward(S[idx]); delta=qs[np.arange(B),A[idx]]-y
-                    # Huber: evita gradientes descontrolados ante penalizaciones grandes (-500).
+                                                                                                
                     dout=np.zeros_like(qs); dout[np.arange(B),A[idx]]=np.clip(delta,-1.0,1.0)/B
                     gW,gb=q.grads(acts,dout); opt.step(gW+gb)
                 if steps%tgt_every==0: qt.copy_from(q)

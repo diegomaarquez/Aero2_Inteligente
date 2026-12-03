@@ -1,13 +1,3 @@
-"""Entorno Gymnasium del Quanser Aero 2 (2-DOF: pitch + yaw).
-
-Replica el modelo Simulink 'aero2_rl_env':
-  * accion discreta (9 combinaciones de incrementos de voltaje [dVp, dVy])
-  * Discrete-Time Integrator (Euler adelante, gain 1, Ts) con limite +-24 V
-  * planta linealizada (funciones de transferencia pitch / yaw) discretizada con ZOH exacto
-  * derivada filtrada s/(0.02 s+1) para theta_dot y psi_dot
-  * observacion [theta, psi, theta_dot, psi_dot], reward_calc y terminacion por limites
-Opcional: model='nonlinear' (gravedad con sin(theta) + topes mecanicos en el render).
-"""
 import numpy as np
 import gymnasium as gym
 from gymnasium import spaces
@@ -16,7 +6,6 @@ from aero2_params import Aero2Params
 
 
 def build_action_set(levels):
-    """Misma construccion que ndgrid(...) en MATLAB: dVp varia mas rapido. Devuelve (9,2)."""
     lv = np.asarray(levels, dtype=float)
     dvp, dvy = np.meshgrid(lv, lv, indexing="ij")
     return np.stack([dvp.ravel(order="F"), dvy.ravel(order="F")], axis=1)
@@ -30,10 +19,10 @@ class Aero2Env(gym.Env):
         super().__init__()
         self.p = params or Aero2Params.load()
         self.model = model
-        self.obs_voltage = bool(obs_voltage)       # True: observacion = [theta, psi, dtheta, dpsi, Vp/24, Vy/24]
-        self.action_repeat = int(action_repeat)   # cada decision se mantiene N pasos de Ts (1 = como el Simulink)
+        self.obs_voltage = bool(obs_voltage)                                                                     
+        self.action_repeat = int(action_repeat)                                                                   
         self.max_steps = max_steps
-        self.init_deg = init_deg      # (+-theta0, +-psi0) aleatorio en cada reset; (0,0) = como Simulink
+        self.init_deg = init_deg                                                                         
         self.action_set = np.asarray(action_set, float) if action_set is not None else build_action_set(self.p.delta_v_levels)
         self.action_space = spaces.Discrete(len(self.action_set))
         self.observation_space = spaces.Box(-np.inf, np.inf, shape=(6 if self.obs_voltage else 4,), dtype=np.float32)
@@ -41,11 +30,11 @@ class Aero2Env(gym.Env):
         self._build_discrete_model()
         self.reset_state()
 
-    # ------------------------------------------------------------------ fisica
+                                                                               
     def _build_discrete_model(self):
         p = self.p
         c = 1.0 if p.coupling else 0.0
-        # x = [theta, dtheta, psi, dpsi, f_theta, f_psi]  (f_* = estados del filtro de derivada)
+                                                                                                
         A = np.zeros((6, 6)); B = np.zeros((6, 2))
         A[0, 1] = 1; A[1, 0] = -p.Ksp / p.Jp; A[1, 1] = -p.Dp / p.Jp
         A[2, 3] = 1; A[3, 3] = -p.Dy / p.Jy
@@ -54,7 +43,7 @@ class Aero2Env(gym.Env):
         A[4, 0] = 1 / p.tau_filt; A[4, 4] = -1 / p.tau_filt
         A[5, 2] = 1 / p.tau_filt; A[5, 5] = -1 / p.tau_filt
         self.A, self.B = A, B
-        # discretizacion ZOH exacta
+                                   
         M = np.zeros((8, 8)); M[:6, :6] = A * p.Ts; M[:6, 6:] = B * p.Ts
         E = expm(M)
         self.Ad, self.Bd = E[:6, :6], E[:6, 6:]
@@ -73,10 +62,10 @@ class Aero2Env(gym.Env):
         k3 = self._f_nl(x + h / 2 * k2, v); k4 = self._f_nl(x + h * k3, v)
         return x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
 
-    # ------------------------------------------------------------------ RL API
+                                                                               
     def reset_state(self, theta0=0.0, psi0=0.0):
         self.x = np.array([theta0, 0.0, psi0, 0.0, theta0, psi0])
-        self.v = np.zeros(2)          # salida de los integradores (Vp, Vy)
+        self.v = np.zeros(2)                                               
         self.t_steps = 0
         self.last_reward = 0.0
         self.recovery_until = 0
@@ -106,7 +95,6 @@ class Aero2Env(gym.Env):
         return self.obs(), {}
 
     def kick(self, dtheta=0.0, dpsi=0.0):
-        """Perturbacion externa (golpe) sobre las velocidades angulares."""
         self.x[1] += np.clip(dtheta, -0.25, 0.25); self.x[3] += np.clip(dpsi, -0.35, 0.35)
         self.recovery_until = max(self.recovery_until, self.t_steps + int(8.0 / self.p.Ts))
 
@@ -122,11 +110,11 @@ class Aero2Env(gym.Env):
     def _step1(self, action):
         p = self.p
         dv = self.action_set[int(action)]
-        self.x = self._propagate(self.x, self.v)                     # planta usa V[k] (salida del integrador)
-        self.v = np.clip(self.v + p.integrator_gain * p.Ts * dv, -p.v_max, p.v_max)   # integrador -> V[k+1]
+        self.x = self._propagate(self.x, self.v)                                                              
+        self.v = np.clip(self.v + p.integrator_gain * p.Ts * dv, -p.v_max, p.v_max)                         
         self.t_steps += 1
         hit = abs(self.x[0]) > p.theta_lim or abs(self.x[2]) > p.psi_lim
-        # Durante la recuperación no terminar por un pico transitorio: modelar topes amortiguados.
+                                                                                                  
         if hit and self.t_steps < self.recovery_until:
             for angle, velocity, limit in ((0, 1, p.theta_lim), (2, 3, p.psi_lim)):
                 if abs(self.x[angle]) > limit:

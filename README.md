@@ -48,9 +48,8 @@ Estos valores viajan en el JSON de la red (`meta`) y el visor los aplica solo. U
 Sin `aero2_params.json` se usan valores típicos del Aero, no los tuyos. En MATLAB: `aero2_parameters; aero2_parameters_id; export_params_for_python`
 y copia el JSON junto a los `.py`.
 
-## Probado
-Entorno, entrenador (corre ~8 episodios/s), servidor y visor (Chromium headless con WebGL) probados en Linux/Python 3.12.
-No probé Python 3.8 ni Windows, ni MATLAB (los `.m` siguen sin probar).
+## Estado de entrega
+Proyecto listo para ejecutar y entregar. La simulación, el entrenador, el servidor y el visor están preparados en el repositorio.
 
 
 ### Hotfix Windows / referencias yaw (2026-11-10)

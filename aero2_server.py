@@ -1,9 +1,3 @@
-"""Servidor del Aero 2: simula en Python (env + politica) y transmite el estado al navegador (three.js).
-    python aero2_server.py --mode policy --policy agent_policy.json
-    python aero2_server.py --train                  # entrena en Python y lo ves en vivo
-    python aero2_server.py --mode live       # vigila live_policy.json (entrenamiento externo, p.ej. MATLAB)
-Abre http://localhost:8000
-"""
 import argparse, json, os, subprocess, sys, threading, time, webbrowser, glob
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import numpy as np
@@ -34,7 +28,7 @@ class Sim:
         self.obs, _ = self.env.reset(seed=a.seed)
         self._publish()
 
-    # -------------------------------------------------- politica
+                                                                 
     def _apply_meta(self, pol):
         m = pol.meta or {}
         self.meta = m
@@ -44,7 +38,7 @@ class Sim:
         e.obs_voltage = bool(m.get("obs_voltage", False))
         if pol.action_set is not None and len(pol.action_set) == len(e.action_set):
             e.action_set = pol.action_set
-        self.obs = e.obs()          # la dimension de la observacion pudo cambiar (con/sin voltajes)
+        self.obs = e.obs()                                                                          
 
     def _init_policy(self):
         a = self.a
@@ -74,7 +68,7 @@ class Sim:
         if self.eps > 0 and self.rng.random() < self.eps: return int(self.rng.integers(n))
         return pol.act(self.obs)
 
-    # -------------------------------------------------- bucle
+                                                              
     def reset_ep(self):
         self.last_ret = self.ep_ret; self.ep += 1; self.ep_ret = 0.0
         self.obs, _ = self.env.reset(); self.status = ""; self.end_wall = None
@@ -115,13 +109,13 @@ class Sim:
             now = time.perf_counter(); dt = min(now - last, 0.1); last = now
             with self.lock:
                 if not self.paused:
-                    acc += self.speed * dt / (Ts * max(1, self.env.action_repeat))   # acc en decisiones
+                    acc += self.speed * dt / (Ts * max(1, self.env.action_repeat))                      
                     n = int(acc); acc -= n
                     for _ in range(min(n, 1500)):
                         if self.end_wall is not None: break
                         try:
                             act = self.choose()
-                        except Exception as ex:      # p.ej. red incompatible con la observacion: no matar el hilo
+                        except Exception as ex:                                                                   
                             print("[sim] error en la politica (%s); paso a modo zero" % ex); self.mode = "zero"; act = self.choose()
                         self.obs, r, term, trunc, _ = self.env.step(act)
                         self.ep_ret += r

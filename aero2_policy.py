@@ -1,11 +1,10 @@
-"""Politica DQN exportada desde MATLAB, evaluada solo con NumPy (no requiere torch ni MATLAB)."""
 import json, os, time, glob
 import numpy as np
 
 
 class MLPPolicy:
     def __init__(self, layers, action_set=None, meta=None):
-        self.layers = layers          # lista de dicts: {'type':'fc','W':(out,in),'b':(out,)} | {'type':'relu'|'tanh'}
+        self.layers = layers                                                                                          
         self.action_set = None if action_set is None else np.asarray(action_set, float)
         self.meta = meta or {}
 
@@ -24,7 +23,7 @@ class MLPPolicy:
         a = d.get("action_set")
         if a is not None:
             a = np.asarray(a, float)
-            if a.shape[0] == 2 and a.ndim == 2:   # MATLAB 2xN -> Nx2
+            if a.shape[0] == 2 and a.ndim == 2:                      
                 a = a.T
         return MLPPolicy(layers, a, d.get("meta", {}))
 
@@ -46,13 +45,12 @@ class MLPPolicy:
 
 
 class LivePolicyFile:
-    """Vigila el JSON que escribe MATLAB durante el entrenamiento y recarga los pesos al cambiar."""
 
     def __init__(self, path):
         self.path = path; self._mtime = 0; self.policy = None; self.reloads = 0
 
     def poll(self):
-        # También lee los snapshots alternativos publicados si Windows bloqueó el JSON fijo.
+                                                                                            
         candidates = [self.path] + glob.glob(self.path + ".snapshot-*.json")
         existing = []
         for path in candidates:
@@ -74,7 +72,7 @@ class LivePolicyFile:
             self.reloads += 1
             return True
         except (OSError, ValueError, KeyError, json.JSONDecodeError):
-            # Mantener la última red válida, sin interrumpir la simulación.
+                                                                           
             return False
 
     @property

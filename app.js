@@ -1,10 +1,10 @@
-/* Visor 3D del Quanser Aero 2 (three.js r147). Escala 1:1 en metros, Z arriba.
-   θ (+): sube el extremo del rotor de pitch (+X local). ψ (+): giro antihorario visto desde arriba. */
+
+
 THREE.Object3D.DefaultUp.set(0, 0, 1);
 const D = {base:[0.18,0.18,0.115], colR:0.016, H:0.255, beamR:0.0185, beamHalf:0.145, rotR:0.072, rotD:0.040, rotX:0.225, propR:0.062, yoke:[0.05,0.014,0.17]};
 const $ = id => document.getElementById(id);
 
-// ---------------------------------------------------------------- escena
+
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -36,12 +36,12 @@ function cyl(r, h, m, axis = 'z', open = false, seg = 48) {
 }
 function at(o, x, y, z) { o.position.set(x, y, z); return o; }
 
-// suelo y referencias
+
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({color:0xe9edf4, roughness:0.95}));
 floor.position.z = -0.0006; floor.receiveShadow = true; scene.add(floor);
 const grid = new THREE.GridHelper(1.4, 28, 0xaab3c4, 0xcfd6e2); grid.rotation.x = Math.PI / 2; scene.add(grid);
 function line(pts, color) { return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({color})); }
-// Guías fijas: se actualizan a partir de los límites reales enviados por Python.
+
 const yawGuides = new THREE.Group(); scene.add(yawGuides);
 let yawLimitDrawn = NaN;
 function updateYawGuides(limitDeg) {
@@ -63,14 +63,14 @@ function updateYawGuides(limitDeg) {
 }
 updateYawGuides(150);
 
-// ---------------------------------------------------------------- base + columna (fijo)
+
 const [bx, by, bz] = D.base;
 scene.add(at(mesh(new THREE.BoxGeometry(bx, by, bz), MAT.black), 0, 0, bz / 2));
 scene.add(at(mesh(new THREE.BoxGeometry(bx + 0.001, by + 0.001, 0.007), MAT.green, false), 0, 0, bz * 0.65));
 scene.add(at(mesh(new THREE.BoxGeometry(bx + 0.001, by + 0.001, 0.006), MAT.red, false), 0, 0, 0.003));
 scene.add(at(cyl(0.034, 0.006, MAT.red), 0, 0, bz + 0.003));
 
-// ---------------------------------------------------------------- grupo YAW (gira con ψ)
+
 const yawG = new THREE.Group(); scene.add(yawG);
 yawG.add(at(cyl(D.colR, 0.15 - bz, MAT.black), 0, 0, bz + (0.15 - bz) / 2));
 {
@@ -83,12 +83,12 @@ yawG.add(at(cyl(D.colR, 0.15 - bz, MAT.black), 0, 0, bz + (0.15 - bz) / 2));
   }
   yawG.add(at(mesh(new THREE.BoxGeometry(yw, 2 * (yOff + yt / 2), 0.03), MAT.black), 0, 0, D.H - 0.095));
   yawG.add(at(cyl(0.006, 2 * (yOff + yt / 2 + 0.01), MAT.grey, 'y'), 0, 0, D.H));
-  yawG.add(at(cyl(0.012, 0.012, MAT.grey, 'y'), 0, yOff + yt / 2 + 0.006, D.H));      // encoder de pitch
+  yawG.add(at(cyl(0.012, 0.012, MAT.grey, 'y'), 0, yOff + yt / 2 + 0.006, D.H));      
   const arc = []; for (let a = -45; a <= 45; a += 3) arc.push([D.rotX * Math.cos(a * Math.PI / 180), 0, D.H + D.rotX * Math.sin(a * Math.PI / 180)]);
   yawG.add(line(arc, 0xd01824));
 }
 
-// ---------------------------------------------------------------- grupo PITCH (gira con θ alrededor del pivote)
+
 const pitchG = new THREE.Group(); pitchG.position.set(0, 0, D.H); yawG.add(pitchG);
 const L = D.beamHalf + 0.04;
 pitchG.add(mesh(new THREE.CylinderGeometry(D.beamR, D.beamR, 2 * L, 40).rotateZ(-Math.PI / 2), MAT.black));
@@ -101,7 +101,7 @@ function makeRotor(R, depth) {
   for (let i = 0; i < 5; i++) g.add(at(mesh(new THREE.TorusGeometry(R * (0.2 + 0.1625 * i), 0.0013, 6, 48), MAT.black, false), 0, 0, depth / 2));
   for (let k = 0; k < 6; k++) { const b = at(mesh(new THREE.BoxGeometry(2 * R, 0.0026, 0.0026), MAT.black, false), 0, 0, depth / 2); b.rotation.z = k * Math.PI / 6; g.add(b); }
   g.add(at(cyl(R * 0.14, 0.006, MAT.dark), 0, 0, depth / 2));
-  g.add(at(cyl(0.0165, 0.04, MAT.grey), 0, 0, -depth / 2 - 0.02));            // motor DC
+  g.add(at(cyl(0.0165, 0.04, MAT.grey), 0, 0, -depth / 2 - 0.02));            
   return g;
 }
 function makeProp(r) {
@@ -109,21 +109,21 @@ function makeProp(r) {
   for (let k = 0; k < 5; k++) { const b = at(mesh(new THREE.BoxGeometry(r, 0.016, 0.0016), MAT.prop, false), r / 2 + 0.006, 0, 0); b.rotation.x = 0.35; const w = new THREE.Group(); w.add(b); w.rotation.z = k * 2 * Math.PI / 5; g.add(w); }
   g.add(cyl(0.009, 0.014, MAT.grey)); return g;
 }
-const rotP = makeRotor(D.rotR, D.rotD); rotP.position.set(D.rotX, 0, 0); pitchG.add(rotP);               // disco horizontal: empuje vertical (pitch)
-const rotY = makeRotor(D.rotR, D.rotD); rotY.position.set(-D.rotX, 0, 0); rotY.rotation.x = -Math.PI / 2; pitchG.add(rotY);   // disco vertical (yaw)
+const rotP = makeRotor(D.rotR, D.rotD); rotP.position.set(D.rotX, 0, 0); pitchG.add(rotP);               
+const rotY = makeRotor(D.rotR, D.rotD); rotY.position.set(-D.rotX, 0, 0); rotY.rotation.x = -Math.PI / 2; pitchG.add(rotY);   
 const propP = makeProp(D.propR); rotP.add(propP);
 const propY = makeProp(D.propR); rotY.add(propY);
 const arrP = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(D.rotX, 0, 0.02), 0.05, 0x1a8cff, 0.03, 0.02); pitchG.add(arrP);
 const arrY = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-D.rotX, 0, 0), 0.05, 0xff8a1a, 0.03, 0.02); pitchG.add(arrY);
 
-// ---------------------------------------------------------------- estado desde Python (SSE) y comandos
+
 let S = null, hist = [], trainPts = [], lastTrainEp = -1, lastEp = -1, lastT = 0, lastHud = 0;
 const conn = $('conn');
 function post(o) { fetch('/cmd', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(o)}).then(r => {if(!r.ok) throw Error('HTTP '+r.status)}).catch(err => {conn.style.background='#ff5d5d'; console.warn('Comando:',err);}); }
 function connect() {
   const es = new EventSource('/stream');
   es.onopen = () => conn.style.background = '#3ddc84';
-  es.onerror = () => { conn.style.background = '#ff5d5d'; }; // EventSource reintenta automáticamente
+  es.onerror = () => { conn.style.background = '#ff5d5d'; }; 
   es.onmessage = e => { S = JSON.parse(e.data); onState(S); };
 }
 function onState(s) {
@@ -151,7 +151,7 @@ function hud(s) {
   $('v_speed').textContent = s.speed.toFixed(2) + '×'; $('v_eps').textContent = s.eps.toFixed(2);
 }
 
-// ---------------------------------------------------------------- gráficas 2D
+
 function chart(cv, series, xr, yr, hl = []) {
   const c = cv.getContext('2d'), W = cv.width, H = cv.height, P = {l:46, r:10, t:8, b:20};
   c.clearRect(0, 0, W, H);
@@ -181,7 +181,7 @@ function drawCharts() {
   } else chart($('ch3'), [], [0, 1], [-1, 0]);
 }
 
-// ---------------------------------------------------------------- UI
+
 document.querySelectorAll('#ctl [data-k]').forEach(b => b.onclick = () => { const [a, c] = b.dataset.k.split(',').map(Number); post({cmd:'kick', dth:a, dps:c}); });
 $('b_pause').onclick = () => post({cmd:'pause'}); $('b_reset').onclick = () => post({cmd:'reset'});
 $('s_mode').onchange = e => { post({cmd:'mode', mode:e.target.value}); e.target.blur(); };
@@ -199,7 +199,7 @@ addEventListener('keydown', e => {
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
-// ---------------------------------------------------------------- bucle de render
+
 let prev = performance.now(), spinP = 0, spinY = 0;
 function frame(now) {
   requestAnimationFrame(frame);
@@ -210,7 +210,7 @@ function frame(now) {
     const lp = 0.004 + 0.16 * Math.abs(S.vp) / S.vmax, ly = 0.004 + 0.16 * Math.abs(S.vy) / S.vmax;
     arrP.visible = Math.abs(S.vp) > 0.05; arrY.visible = Math.abs(S.vy) > 0.05;
     arrP.setDirection(new THREE.Vector3(0, 0, S.vp >= 0 ? 1 : -1)); arrP.setLength(lp, Math.min(0.03, lp * 0.6), 0.02);
-    arrY.setDirection(new THREE.Vector3(0, S.vy >= 0 ? -1 : 1, 0)); arrY.setLength(ly, Math.min(0.03, ly * 0.6), 0.02);   // +Vy -> empuje en -Y local -> ψ positivo
+    arrY.setDirection(new THREE.Vector3(0, S.vy >= 0 ? -1 : 1, 0)); arrY.setLength(ly, Math.min(0.03, ly * 0.6), 0.02);   
     if (now - lastHud > 50) { hud(S); drawCharts(); lastHud = now; }
   }
   controls.update(); renderer.render(scene, camera);
