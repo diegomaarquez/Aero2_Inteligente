@@ -183,6 +183,29 @@ recuperación del sistema después de una perturbación. Los registros no indica
 qué checkpoint o versión exacta de la política se usó en hardware.
 
 <figure class="aero-results-figure">
+  <img src="{{ '/assets/simulink-hardware.png' | relative_url }}" alt="Diagrama de Simulink para ejecutar el control del Aero 2 en hardware mediante bloques HIL">
+  <figcaption>Interfaz de control en Simulink utilizada durante la ejecución con el hardware Aero 2.</figcaption>
+</figure>
+
+El diagrama muestra dos lazos principales de regulación: uno para cabeceo
+(`pitch`) y otro para guiñada (`yaw`). En cada lazo se compara el ángulo
+medido con su referencia, se aplica una acción de control PID y se genera el
+voltaje correspondiente para el motor. Los bloques `HIL Read` y `HIL Write`
+se usan para adquirir estados de la planta y escribir las señales de control
+en las interfaces Quanser. La adquisición incluye los ángulos derivados,
+la velocidad filtrada y el estado de los motores; las lecturas pasan por
+filtros de paso bajo antes de convertirse en condiciones utilizadas por los
+lazos.
+
+El diagrama también muestra bloques para habilitar o deshabilitar el control,
+detectar el motor y cambiar el color de indicadores. Esto confirma que la
+prueba requirió una interfaz de operación y supervisión además de la política
+neuronal. Sin embargo, la captura no identifica los valores exactos de las
+ganancias PID, el modelo HIL instalado, la versión del agente cargada ni las
+condiciones iniciales; por ello no permite reproducir ni validar cuantitativamente
+la respuesta de hardware.
+
+<figure class="aero-results-figure">
   <video controls playsinline preload="metadata" aria-label="Demostración de estabilización y recuperación de la planta Aero 2">
     <source src="{{ '/assets/demostracion.mp4' | relative_url }}" type="video/mp4">
     Tu navegador no admite video HTML5. <a href="{{ '/assets/demostracion.mp4' | relative_url }}">Descargar la demostración</a>.
